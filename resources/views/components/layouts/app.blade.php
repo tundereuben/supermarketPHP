@@ -65,7 +65,7 @@
                         @endif
                     @endauth
                 </div>
-                <div class="flex items-center text-primary font-semibold"><i class="fas fa-phone-alt mr-2"></i><span>+234 800 123 4567</span></div>
+                <div class="flex items-center text-primary font-semibold"><i class="fas fa-phone-alt mr-2"></i><span>+234 810 298 4114</span></div>
             </div>
         </nav>
     </header>
@@ -77,7 +77,7 @@
         <div class="container mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
             <div class="md:col-span-2">
                 <div class="text-2xl font-bold text-white">Supermarket<span class="text-primary">@Home</span></div>
-                <p class="text-sm mt-3 max-w-md">A Laravel UI shell adapted from the prototype for fresh groceries, food baskets, customer accounts, and admin workflows.</p>
+                <p class="text-sm mt-3 max-w-md">Fresh produce, pantry staples, and everyday household essentials delivered straight to your door—plus curated food baskets to keep your kitchen stocked.</p>
             </div>
             <div>
                 <h3 class="font-bold text-white mb-3">Shop</h3>
@@ -92,7 +92,7 @@
                 <a href="{{ route('contact') }}" class="block text-sm mt-2 hover:text-primary">Contact</a>
             </div>
         </div>
-        <div class="border-t border-gray-800 py-4 text-center text-xs">&copy; 2026 Supermarket@Home. Prototype UI shell.</div>
+        <div class="border-t border-gray-800 py-4 text-center text-xs">&copy; 2026 Supermarket@Home.</div>
     </footer>
 </body>
 </html>

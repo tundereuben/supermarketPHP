@@ -15,12 +15,6 @@
                 </div>
             @endif
 
-            @if (session('success'))
-                <div class="mb-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-                    <p class="text-emerald-800 font-semibold">{{ session('success') }}</p>
-                </div>
-            @endif
-
             <form action="{{ route('profile.update') }}" method="POST" class="space-y-4">
                 @csrf
 

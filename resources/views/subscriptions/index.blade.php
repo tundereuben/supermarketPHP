@@ -6,18 +6,6 @@
             <p class="text-gray-500 mt-3">Choose your delivery frequency and save on regular grocery needs.</p>
         </div>
 
-        @if (session('success'))
-            <div class="max-w-4xl mx-auto mb-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-                <p class="text-emerald-800 font-semibold">{{ session('success') }}</p>
-            </div>
-        @endif
-
-        @if (session('error'))
-            <div class="max-w-4xl mx-auto mb-6 bg-red-50 border border-red-200 rounded-2xl p-4">
-                <p class="text-red-800 font-semibold">{{ session('error') }}</p>
-            </div>
-        @endif
-
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             @foreach($subscriptions as $subscription)
                 <article class="bg-white border border-gray-100 rounded-3xl p-7 shadow-sm flex flex-col" @class(['ring-2 ring-primary' => $loop->iteration === 2])>
@@ -55,23 +43,15 @@
                         @endif
                     </ul>
 
-                    <!-- Subscribe Button -->
-                    @auth
-                        <button 
-                            type="button" 
-                            onclick="openSubscribeModal({{ $subscription->id }}, '{{ $subscription->name }}')"
-                            class="mt-7 w-full bg-primary hover:bg-secondary text-white font-bold py-3 rounded-xl transition"
-                        >
-                            Subscribe Now
-                        </button>
-                    @else
-                        <a 
-                            href="{{ route('login') }}" 
-                            class="mt-7 block text-center w-full bg-primary hover:bg-secondary text-white font-bold py-3 rounded-xl transition"
-                        >
-                            Login to Subscribe
-                        </a>
-                    @endauth
+                    <button
+                        type="button"
+                        data-subscription-button
+                        data-subscription-name="{{ $subscription->name }}"
+                        data-subscription-price="{{ number_format($subscription->price, 0, '.', ',') }}"
+                        class="mt-7 w-full bg-primary hover:bg-secondary text-white font-bold py-3 rounded-xl transition"
+                    >
+                        Subscribe via WhatsApp
+                    </button>
                 </article>
             @endforeach
         </div>
@@ -83,12 +63,10 @@
             <h3 class="text-2xl font-black text-gray-900 mb-2">Choose Delivery Frequency</h3>
             <p class="text-gray-500 mb-6" id="subscriptionName"></p>
 
-            <form id="subscribeForm" method="POST" class="space-y-4">
-                @csrf
-                
+            <div class="space-y-4">
                 <!-- Frequency Options -->
                 <div class="space-y-3">
-                    <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary transition" onclick="selectFrequency('monthly')">
+                    <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary transition">
                         <input type="radio" name="frequency" value="monthly" class="w-4 h-4 text-primary" checked>
                         <div class="ml-4">
                             <p class="font-semibold text-gray-900">Monthly</p>
@@ -96,7 +74,7 @@
                         </div>
                     </label>
 
-                    <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary transition" onclick="selectFrequency('quarterly')">
+                    <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary transition">
                         <input type="radio" name="frequency" value="quarterly" class="w-4 h-4 text-primary">
                         <div class="ml-4">
                             <p class="font-semibold text-gray-900">Quarterly</p>
@@ -104,7 +82,7 @@
                         </div>
                     </label>
 
-                    <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary transition" onclick="selectFrequency('yearly')">
+                    <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary transition">
                         <input type="radio" name="frequency" value="yearly" class="w-4 h-4 text-primary">
                         <div class="ml-4">
                             <p class="font-semibold text-gray-900">Yearly</p>
@@ -123,23 +101,28 @@
                         Cancel
                     </button>
                     <button 
-                        type="submit"
+                        type="button"
+                        id="whatsappSubscribeButton"
                         class="flex-1 bg-primary hover:bg-secondary text-white font-bold px-4 py-3 rounded-xl transition"
                     >
-                        Subscribe
+                        Continue on WhatsApp
                     </button>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
 
     <script>
-        let currentSubscriptionId = null;
+        const whatsappBusinessNumber = '2348102984114';
+        let currentSubscription = null;
 
-        function openSubscribeModal(subscriptionId, subscriptionName) {
-            currentSubscriptionId = subscriptionId;
-            document.getElementById('subscriptionName').textContent = 'Subscribe to ' + subscriptionName;
-            document.getElementById('subscribeForm').action = '/subscribe/' + subscriptionId;
+        function openSubscribeModal(subscriptionName, subscriptionPrice) {
+            currentSubscription = {
+                name: subscriptionName,
+                price: subscriptionPrice,
+            };
+            document.getElementById('subscriptionName').textContent =
+                `Subscribe to ${subscriptionName} - ₦${subscriptionPrice}/month`;
             document.getElementById('subscribeModal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
@@ -149,9 +132,36 @@
             document.body.style.overflow = 'auto';
         }
 
-        function selectFrequency(frequency) {
-            document.querySelector('input[value="' + frequency + '"]').checked = true;
-        }
+        document.querySelectorAll('[data-subscription-button]').forEach(button => {
+            button.addEventListener('click', () => {
+                openSubscribeModal(
+                    button.dataset.subscriptionName,
+                    button.dataset.subscriptionPrice,
+                );
+            });
+        });
+
+        document.getElementById('whatsappSubscribeButton').addEventListener('click', () => {
+            const frequency = document.querySelector('input[name="frequency"]:checked').value;
+            const frequencyLabels = {
+                monthly: 'Monthly',
+                quarterly: 'Quarterly',
+                yearly: 'Yearly',
+            };
+            const message = [
+                'Hello, I would like to subscribe to this food basket:',
+                `Basket: ${currentSubscription.name}`,
+                `Price: ₦${currentSubscription.price}/month`,
+                `Delivery frequency: ${frequencyLabels[frequency]}`,
+            ].join('\n');
+
+            window.open(
+                `https://wa.me/${whatsappBusinessNumber}?text=${encodeURIComponent(message)}`,
+                '_blank',
+                'noopener,noreferrer',
+            );
+            closeSubscribeModal();
+        });
 
         // Close modal when clicking outside
         document.getElementById('subscribeModal').addEventListener('click', function(e) {

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
@@ -53,6 +54,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/orders', [AdminController::class, 'orders'])->name('orders.index');
     Route::patch('/orders/{order}/status', [AdminController::class, 'updateOrderStatus'])->name('orders.updateStatus');
     Route::resource('/products', AdminProductController::class);
+    Route::resource('/categories', AdminCategoryController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);
     Route::get('/subscriptions', [AdminController::class, 'subscriptions'])->name('subscriptions.index');
     Route::get('/customers', [AdminController::class, 'customers'])->name('customers.index');
 });

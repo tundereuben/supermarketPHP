@@ -6,12 +6,6 @@
         </a>
     </div>
 
-    @if (session('success'))
-        <div class="mb-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-            <p class="text-emerald-800 font-semibold">{{ session('success') }}</p>
-        </div>
-    @endif
-
     <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-x-auto">
         <table class="w-full text-left text-sm">
             <thead class="bg-gray-50 text-xs text-gray-400 uppercase">

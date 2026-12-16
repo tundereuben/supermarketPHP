@@ -58,11 +58,11 @@
         </form>
 
         <!-- Test Credentials -->
-        <div class="mt-5 text-xs text-gray-500 space-y-1 bg-gray-50 p-3 rounded-xl">
-            <p class="font-semibold text-gray-700 mb-2">Demo Credentials:</p>
+        <!-- <div class="mt-5 text-xs text-gray-500 space-y-1 bg-gray-50 p-3 rounded-xl">
+            <p class="font-semibold text-gray-700 mb-2">Demo Credentials:</p> 
             <p><strong>Customer:</strong> user@supermarket.test / password</p>
             <p><strong>Admin:</strong> admin@supermarket.test / password</p>
-        </div>
+        </div> -->
 
         <!-- Register Link -->
         <p class="text-sm text-gray-500 mt-6">No account? <a href="{{ route('register') }}" class="text-primary font-bold hover:text-secondary">Create one</a></p>

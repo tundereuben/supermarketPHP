@@ -175,7 +175,7 @@
     @endphp
 
     <script>
-        const whatsappBusinessNumber = '2348060911051';
+        const whatsappBusinessNumber = '2348102984114';
         const whatsappOrderItems = @json($whatsappItemLines);
         const whatsappOrderTotal = @json($whatsappOrderTotalText);
         const whatsappSubtotal = @json($whatsappSubtotalText);

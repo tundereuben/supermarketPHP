@@ -7,12 +7,6 @@
                 <span class="text-sm text-gray-500">{{ $wishlists->total() }} items</span>
             </div>
 
-            @if (session('success'))
-                <div class="mb-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-                    <p class="text-emerald-800 font-semibold">{{ session('success') }}</p>
-                </div>
-            @endif
-
             @if (session('info'))
                 <div class="mb-6 bg-blue-50 border border-blue-200 rounded-2xl p-4">
                     <p class="text-blue-800 font-semibold">{{ session('info') }}</p>
