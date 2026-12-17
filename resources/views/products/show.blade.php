@@ -97,7 +97,7 @@
         @if ($relatedProducts->count() > 0)
             <section class="mt-14">
                 <h2 class="text-2xl font-black text-gray-900 mb-6">Related Products</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach($relatedProducts as $item)
                         <x-product-card :product="$item" />
                     @endforeach

@@ -38,11 +38,11 @@
                 <span class="text-xs font-bold bg-white border border-gray-200 rounded-full px-4 py-2">Sort: Popular first</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div class="grid grid-cols-2 xl:grid-cols-3 gap-6">
                 @forelse($products as $product)
                     <x-product-card :product="$product" />
                 @empty
-                    <div class="sm:col-span-2 xl:col-span-3 bg-white rounded-2xl border border-gray-100 p-10 text-center">
+                    <div class="col-span-2 xl:col-span-3 bg-white rounded-2xl border border-gray-100 p-10 text-center">
                         <h2 class="font-black text-gray-900">No products found</h2>
                         <a href="{{ route('products.index') }}" class="text-primary font-bold text-sm mt-3 inline-block">Clear filters</a>
                     </div>

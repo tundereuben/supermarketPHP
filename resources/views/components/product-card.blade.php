@@ -59,14 +59,14 @@
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex gap-2">
-            <a href="{{ route('products.show', $product->slug) }}" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-900 py-2 rounded-lg text-sm font-medium transition text-center">
+        <div class="flex gap-1 sm:gap-2">
+            <a href="{{ route('products.show', $product->slug) }}" class="min-w-0 flex-1 bg-gray-100 hover:bg-gray-200 text-gray-900 px-1 sm:px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition text-center whitespace-nowrap">
                 View
             </a>
-            <form action="{{ route('cart.add', $product->slug) }}" method="POST" class="flex-1">
+            <form action="{{ route('cart.add', $product->slug) }}" method="POST" class="min-w-0 flex-1">
                 @csrf
-                <button type="submit" class="w-full bg-primary hover:bg-secondary text-white py-2 rounded-lg text-sm font-medium transition" {{ $product->stock <= 0 ? 'disabled' : '' }}>
-                    <i class="fas fa-plus mr-1"></i> Cart
+                <button type="submit" class="w-full bg-primary hover:bg-secondary text-white px-1 sm:px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap" {{ $product->stock <= 0 ? 'disabled' : '' }}>
+                    <i class="fas fa-plus mr-0.5 sm:mr-1"></i> Cart
                 </button>
             </form>
         </div>

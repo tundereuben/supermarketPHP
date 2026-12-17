@@ -40,7 +40,7 @@
             </div>
             <a href="{{ route('products.index') }}" class="text-primary font-bold text-sm hover:underline">Browse catalog</a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($featuredProducts as $product)
                 <x-product-card :product="$product" />
             @endforeach
