@@ -25,9 +25,16 @@ class StorefrontController extends Controller
 
     public function products(Request $request)
     {
+        $maxProductPrice = 1000000;
+
+        $request->validate([
+            'max_price' => ['sometimes', 'integer', 'min:500', 'max:'.$maxProductPrice],
+        ]);
+
         $query = Product::with('category');
         $search = trim((string) $request->query('search'));
         $category = $request->query('category');
+        $maxPrice = (int) $request->query('max_price', $maxProductPrice);
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
@@ -40,11 +47,16 @@ class StorefrontController extends Controller
             $query->whereHas('category', fn($q) => $q->where('slug', $category));
         }
 
+        if ($request->has('max_price')) {
+            $query->where('price', '<=', $maxPrice);
+        }
         $products = $query->paginate(12);
 
         return view('products.index', [
             'products' => $products,
             'categories' => Category::all(),
+            'maxProductPrice' => $maxProductPrice,
+            'maxPrice' => $maxPrice,
         ]);
     }
 

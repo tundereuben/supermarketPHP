@@ -1,5 +1,23 @@
 import "@fortawesome/fontawesome-free/css/all.css";
 
+const productFilters = document.querySelector("[data-product-filters]");
+
+if (productFilters) {
+    const desktopViewport = window.matchMedia("(min-width: 1024px)");
+    productFilters.open = desktopViewport.matches;
+    desktopViewport.addEventListener("change", (event) => {
+        productFilters.open = event.matches;
+    });
+}
+
+document.querySelectorAll("[data-price-range]").forEach((range) => {
+    const output = document.querySelector("[data-price-output]");
+
+    range.addEventListener("input", () => {
+        output.textContent = `Up to ₦${Number(range.value).toLocaleString()}`;
+    });
+});
+
 document.querySelectorAll("[data-cart-quantity-form]").forEach((form) => {
     const quantityInput = form.querySelector("[data-cart-quantity]");
 
